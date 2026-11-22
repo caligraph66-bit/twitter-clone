@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Twitter Clone</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="page">
+
+        <!-- Left sidebar -->
+        <aside class="sidebar">
+
+            <h1 class="logo">X</h1>
+
+            <button onclick="showHome()"> Home</button>
+            <button onclick="showMyProfile()"> Profile</button>
+            <button onclick="openAI()">Ask AI</button>
+
+        </aside>
+
+
+        <!-- Main content -->
+        <main class="main">
+
+            <header>
+                <h2 id="pageTitle">Home</h2>
+            </header>
+
+
+            <!-- Compose tweet -->
+            <section class="compose">
+
+                <div class="avatar">LG</div>
+
+                <div class="composeRight">
+
+                    <textarea
+                        id="tweetInput"
+                        maxlength="280"
+                        placeholder="What is happening?"
+                    ></textarea>
+
+                    <div class="composeBottom">
+
+                        <span id="counter">0 / 280</span>
+
+                        <button onclick="addTweet()">Post</button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Loading -->
+            <div id="loading">
+                Loading posts...
+            </div>
+
+
+            <!-- Error -->
+            <div id="error"></div>
+
+
+            <!-- Feed -->
+            <section id="feed"></section>
+
+
+            <!-- Profile -->
+            <section id="profile" class="profile hidden"></section>
+
+        </main>
+
+
+        <!-- Right sidebar -->
+        <aside class="rightbar">
+
+            <h3>Who to follow</h3>
+
+            <div id="suggestions">
+                Loading...
+            </div>
+
+        </aside>
+
+    </div>
+
+
+    <!-- Mobile bottom bar -->
+    <nav class="mobileNav">
+
+        <button onclick="showHome()">home</button>
+
+        <button onclick="showMyProfile()">profile</button>
+
+        <button onclick="openAI()">ask ai</button>
+
+    </nav>
+ 
+
+    <!-- Floating AI button -->
+    <button class="aiButton" onclick="openAI()">
+        AI
+    </button>
+
+
+    <!-- AI window -->
+    <div id="aiBox" class="aiBox hidden">
+
+        <div class="aiHeader">
+
+            <strong>Ask AI</strong>
+
+            <button onclick="closeAI()">X</button>
+
+        </div>
+
+
+        <div id="chatMessages" class="chatMessages">
+
+            <div class="aiMessage">
+                Hi! Ask me anything about the posts.
+            </div>
+
+        </div>
+
+
+        <div class="chatInput">
+
+            <input
+                id="aiInput"
+                type="text"
+                placeholder="Ask about a post..."
+            >
+
+            <button onclick="sendAI()">Send</button>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
